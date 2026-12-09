@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../app_router.dart';
 import '../models/sensor.dart';
@@ -9,50 +10,47 @@ import '../widgets/sensor_card.dart';
 
 @RoutePage()
 class DashboardPage extends StatelessWidget {
-  const DashboardPage({super.key, required this.viewModel});
-
-  final DashboardViewModel viewModel;
+  const DashboardPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: viewModel,
-      builder: (context, _) {
-        return Scaffold(
-          appBar: AppBar(
-            title: const Text('SensorHub'),
-            backgroundColor: Colors.blue,
-            foregroundColor: Colors.white,
-            surfaceTintColor: Colors.transparent,
-            actions: [
-              IconButton(
-                tooltip: 'Actualiser',
-                icon: viewModel.isRefreshing
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
-                        ),
-                      )
-                    : const Icon(Icons.refresh),
-                onPressed: viewModel.isRefreshing ? null : viewModel.load,
-              ),
-            ],
+    final viewModel = context.watch<DashboardViewModel>();
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('SensorHub'),
+        backgroundColor: Colors.blue,
+        foregroundColor: Colors.white,
+        surfaceTintColor: Colors.transparent,
+        actions: [
+          IconButton(
+            tooltip: 'Actualiser',
+            icon: viewModel.isRefreshing
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Colors.white,
+                    ),
+                  )
+                : const Icon(Icons.refresh),
+            onPressed: viewModel.isRefreshing
+                ? null
+                : () => context.read<DashboardViewModel>().load(),
           ),
-          body: Column(
-            children: [
-              if (viewModel.isRefreshing) const LinearProgressIndicator(),
-              Expanded(child: _buildBody()),
-            ],
-          ),
-        );
-      },
+        ],
+      ),
+      body: Column(
+        children: [
+          if (viewModel.isRefreshing) const LinearProgressIndicator(),
+          Expanded(child: _buildBody(context, viewModel)),
+        ],
+      ),
     );
   }
 
-  Widget _buildBody() {
+  Widget _buildBody(BuildContext context, DashboardViewModel viewModel) {
     return switch (viewModel.state) {
       Loading() => _DashboardMeta(
         viewModel: viewModel,
@@ -62,7 +60,9 @@ class DashboardPage extends StatelessWidget {
         message: message,
         lastRefreshLabel: viewModel.lastRefreshLabel,
         fetchCount: viewModel.fetchCount,
-        onRetry: viewModel.isRefreshing ? null : viewModel.load,
+        onRetry: viewModel.isRefreshing
+            ? null
+            : () => context.read<DashboardViewModel>().load(),
       ),
       Content(values: []) => _DashboardMeta(
         viewModel: viewModel,
