@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'models/sensor.dart';
 import 'pages/dashboard_page.dart';
 import 'pages/sensor_detail_page.dart';
-import 'viewmodels/dashboard_view_model.dart';
 
 part 'app_router.gr.dart';
 
