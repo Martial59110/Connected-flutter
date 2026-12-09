@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
 
 import 'package:connected/pages/dashboard_page.dart';
 import 'package:connected/repositories/fake_sensor_repository.dart';
@@ -16,7 +17,10 @@ void main() {
     await viewModel.load();
 
     await tester.pumpWidget(
-      MaterialApp(home: DashboardPage(viewModel: viewModel)),
+      ChangeNotifierProvider.value(
+        value: viewModel,
+        child: const MaterialApp(home: DashboardPage()),
+      ),
     );
 
     expect(find.text('SensorHub'), findsOneWidget);

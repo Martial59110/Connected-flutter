@@ -1,0 +1,11 @@
+# Broker MQTT de l'atelier 06.
+#   docker compose up -d     démarrer
+#   docker compose down      arrêter
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.1.4-alpine
+    container_name: mosquitto   # nom fixe : l'alias mq marche depuis n'importe quel dossier
+    ports:
+      - "1883:1883"             # port MQTT standard
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro

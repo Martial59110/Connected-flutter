@@ -12,49 +12,18 @@ part of 'app_router.dart';
 
 /// generated route for
 /// [DashboardPage]
-class DashboardRoute extends PageRouteInfo<DashboardRouteArgs> {
-  DashboardRoute({
-    Key? key,
-    required DashboardViewModel viewModel,
-    List<PageRouteInfo>? children,
-  }) : super(
-         DashboardRoute.name,
-         args: DashboardRouteArgs(key: key, viewModel: viewModel),
-         initialChildren: children,
-       );
+class DashboardRoute extends PageRouteInfo<void> {
+  const DashboardRoute({List<PageRouteInfo>? children})
+    : super(DashboardRoute.name, initialChildren: children);
 
   static const String name = 'DashboardRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<DashboardRouteArgs>();
-      return DashboardPage(key: args.key, viewModel: args.viewModel);
+      return const DashboardPage();
     },
   );
-}
-
-class DashboardRouteArgs {
-  const DashboardRouteArgs({this.key, required this.viewModel});
-
-  final Key? key;
-
-  final DashboardViewModel viewModel;
-
-  @override
-  String toString() {
-    return 'DashboardRouteArgs{key: $key, viewModel: $viewModel}';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other is! DashboardRouteArgs) return false;
-    return key == other.key && viewModel == other.viewModel;
-  }
-
-  @override
-  int get hashCode => key.hashCode ^ viewModel.hashCode;
 }
 
 /// generated route for
